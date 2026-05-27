@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usługi informatyczne</title>
+    <style>
+        body {
+            font-family: Helvetica;
+            font-size: larger;
+            background-color: #EEEEEE;
+        }
+        header {
+            background-color: lightblue;
+            height: 100px;
+            width: 50%;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+        .container {
+            background-color: white;
+            color: blue;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1 style="display:inline; color:blue; margin:10px;">
+        Usługi informatyczne
+    </h1>
+</header>
+<div class="container">
+    <h2>Kontakt</h2>
+    <form>
+        <table>
+            <tr>
+                <td><label for="imie">Imię:</label></td>
+                <td><input type="text" id="imie"></td>
+            </tr>
+            <tr>
+                <td><label for="nazwisko">Nazwisko:</label></td>
+                <td><input type="text" id="nazwisko"></td>
+            </tr>
+            <tr>
+                <td><label for="email">E-mail:</label></td>
+                <td><input type="email" id="email"></td>
+            </tr>
+            <tr>
+                <td><label for="pole">Zgłoszenie:</label></td>
+                <td>
+                    <textarea id="pole" rows="10" cols="40">
+                        Kiedy mogę odebrać naprawiony sprzęt?
+                    </textarea>
+                </td>
+            </tr>
+            <tr>
+                <td></td>
+                <td>
+                    <input type="checkbox" id="regulamin">
+                    Zapoznałem/am się z regulaminem
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <input type="button" value="Prześlij" onclick="wyslijFormularz()">
+                </td>
+                <td>
+                    <input type="reset" value="Resetuj">
+                </td>
+            </tr>
+
+        </table>
+    </form>
+    <hr>
+    <p id="wynik"></p>
+</div>
+<footer>
+    <p>Autor strony: 0000000000</p>
+</footer>
+<script>
+    function wyslijFormularz() {
+        let imie = document.getElementById("imie").value.toUpperCase();
+        let nazwisko = document.getElementById("nazwisko").value.toUpperCase();
+        let zgloszenie = document.getElementById("pole").value;
+        let regulamin = document.getElementById("regulamin").checked;
+        let wynik = document.getElementById("wynik");
+        if (!regulamin) {
+            wynik.innerHTML = "Musisz zapoznać się z regulaminem";
+            wynik.style.color = "red";
+        } else {
+            wynik.innerHTML = imie + " " + nazwisko + "<br>Treść Twojej sprawy: " + zgloszenie;
+            wynik.style.color = "navy";
+        }
+    }
+</script>
+</body>
+</html>
